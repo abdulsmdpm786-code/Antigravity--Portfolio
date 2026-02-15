@@ -1,0 +1,102 @@
+.navbar {
+    height: var(--nav-height);
+    background: rgba(5, 5, 5, 0.8);
+    /* Darker transparency */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.navbar-logo a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    /* Logo white */
+    letter-spacing: 1px;
+}
+
+.navbar-logo span {
+    color: var(--accent-color);
+    /* Dot cyan */
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-item {
+    list-style: none;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+.resume-btn {
+    padding: 10px 24px;
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: white;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.resume-btn:hover {
+    background: var(--accent-color);
+    color: black;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+}
+
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    color: white;
+}
+
+/* Mobile Styles */
+@media screen and (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background-color: #101010;
+        flex-direction: column;
+        justify-content: center;
+        transition: 0.5s ease;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+}
